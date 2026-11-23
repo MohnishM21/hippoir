@@ -1,0 +1,15 @@
+{
+  "source_file": "hcV3-stories.csv",
+  "source_sha256": "1fce34482b972a148717345305873c0e2d455b640e121e4bcb7ec81737349bfb",
+  "n_docs": 6854,
+  "T1": {
+    "dev": 833,
+    "test": 1946
+  },
+  "T2": {
+    "dev": 399,
+    "test": 911
+  },
+  "T1_relevant_pairs": 6845,
+  "split_seed": 20261029
+}
