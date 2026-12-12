@@ -1,0 +1,16 @@
+cff-version: 1.2.0
+message: "If you use this work, please cite it as below."
+type: software
+title: "HippoIR: a retrieval benchmark for personal narratives"
+authors:
+  - family-names: Murugan
+    given-names: Mohnish
+    affiliation: "Indian Institute of Technology Madras"
+abstract: "HippoIR: a benchmark for retrieving personal narratives by meaning (built from Hippocorpus)"
+repository-code: "https://github.com/MohnishM21/hippoir"
+license: MIT
+keywords:
+  - benchmark
+  - dense-retrieval
+  - information-retrieval
+  - nlp
