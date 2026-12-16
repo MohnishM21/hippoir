@@ -1,0 +1,13 @@
+  T3 S1: 2 s
+  T3 S2: 56 s
+  T3 S3: 342 s
+  T3 S4: 1 s
+  T3 S7: 2 s
+  T3 S8: 1 s
+  T3 S9: 5 s
+  T3 S5: 69 s
+  T3 S10: 185 s
+HippoIR_labelling_main_A1.html: 1052 items
+HippoIR_labelling_main_A2.html: 1052 items
+Part A: depth 4, 673 pairs, 50 queries {10: 1876, 8: 1506, 6: 1100, 5: 883, 4: 673, 3: 430}
+Part B: depth 4, 379 pairs, 20 queries {10: 816, 8: 672, 6: 528, 5: 455, 4: 379, 3: 305}

@@ -3,9 +3,13 @@ message: "If you use this work, please cite it as below."
 type: software
 title: "HippoIR: a retrieval benchmark for personal narratives"
 authors:
+  - family-names: Jayaraj
+    given-names: Hemalochane
+    affiliation: "Independent Researcher"
   - family-names: Murugan
     given-names: Mohnish
     affiliation: "Indian Institute of Technology Madras"
+    orcid: "https://orcid.org/0009-0006-3953-292X"
 abstract: "HippoIR: a benchmark for retrieving personal narratives by meaning (built from Hippocorpus)"
 repository-code: "https://github.com/MohnishM21/hippoir"
 license: MIT

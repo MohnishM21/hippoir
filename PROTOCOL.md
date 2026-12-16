@@ -104,3 +104,11 @@ The SHA-256 of this file before this section was first edited is `139d45c9cdd8a2
      - it ranks single sentences and shows those of at least 7 words by default.
    - **The check.** `src/check_inquire_variant.py` scores an Inquire-faithful variant (S2-I) on the test queries and pairs it with the saved BM25 per-query results. It is reported as exploratory.
    - **Verdict unchanged.** R2 is scored on the pre-registered S2 and stays as it was.
+5. **Addendum A** (2026-12-12): see `PROTOCOL_ADDENDUM_A.md`.
+   - **What it adds:**
+     - human relevance labels;
+     - newer baselines (S7–S11);
+     - an other-author view of T1;
+     - predictions R7–R14 and H1–H6.
+   - **Timing:** it was committed and pushed alone (commit `1c40d89`) before any of its runs.
+   - **Effect on this protocol:** it changes nothing above.

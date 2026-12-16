@@ -1,0 +1,368 @@
+{
+  "checked": {
+    "S10/T1": {
+      "file": "per_query_test_T1_S10.csv",
+      "n_queries": 1946,
+      "max_abs_diff": 0.0,
+      "by_metric": {
+        "ndcg10": 0.0,
+        "mrr10": 0.0,
+        "recall10": 0.0,
+        "recall100": 0.0,
+        "recall100_imagined": 0.0,
+        "recall100_same_author": 0.0
+      }
+    },
+    "S10/T1OA": {
+      "file": "per_query_test_T1OA_S10.csv",
+      "n_queries": 1798,
+      "max_abs_diff": 0.0,
+      "by_metric": {
+        "ndcg10": 0.0,
+        "mrr10": 0.0,
+        "recall10": 0.0,
+        "recall100": 0.0
+      }
+    },
+    "S10/T2": {
+      "file": "per_query_test_T2_S10.csv",
+      "n_queries": 911,
+      "max_abs_diff": 0.0,
+      "by_metric": {
+        "ndcg10": 0.0,
+        "mrr10": 0.0,
+        "recall10": 0.0,
+        "recall100": 0.0
+      }
+    },
+    "S11/T1": {
+      "file": "per_query_test_T1_S11.csv",
+      "n_queries": 1946,
+      "max_abs_diff": 0.0,
+      "by_metric": {
+        "ndcg10": 0.0,
+        "mrr10": 0.0,
+        "recall10": 0.0,
+        "recall100": 0.0,
+        "recall100_imagined": 0.0,
+        "recall100_same_author": 0.0
+      }
+    },
+    "S11/T1OA": {
+      "file": "per_query_test_T1OA_S11.csv",
+      "n_queries": 1798,
+      "max_abs_diff": 0.0,
+      "by_metric": {
+        "ndcg10": 0.0,
+        "mrr10": 0.0,
+        "recall10": 0.0,
+        "recall100": 0.0
+      }
+    },
+    "S11/T2": {
+      "file": "per_query_test_T2_S11.csv",
+      "n_queries": 911,
+      "max_abs_diff": 0.0,
+      "by_metric": {
+        "ndcg10": 0.0,
+        "mrr10": 0.0,
+        "recall10": 0.0,
+        "recall100": 0.0
+      }
+    },
+    "S1/T1": {
+      "file": "per_query_test_T1_S1_rerun.csv",
+      "n_queries": 1946,
+      "max_abs_diff": 0.0,
+      "by_metric": {
+        "ndcg10": 0.0,
+        "mrr10": 0.0,
+        "recall10": 0.0,
+        "recall100": 0.0,
+        "recall100_imagined": 0.0,
+        "recall100_same_author": 0.0
+      }
+    },
+    "S1/T1OA": {
+      "file": "per_query_test_T1OA_S1.csv",
+      "n_queries": 1798,
+      "max_abs_diff": 0.0,
+      "by_metric": {
+        "ndcg10": 0.0,
+        "mrr10": 0.0,
+        "recall10": 0.0,
+        "recall100": 0.0
+      }
+    },
+    "S1/T2": {
+      "file": "per_query_test_T2_S1_rerun.csv",
+      "n_queries": 911,
+      "max_abs_diff": 0.0,
+      "by_metric": {
+        "ndcg10": 0.0,
+        "mrr10": 0.0,
+        "recall10": 0.0,
+        "recall100": 0.0
+      }
+    },
+    "S2/T1": {
+      "file": "per_query_test_T1_S2_rerun.csv",
+      "n_queries": 1946,
+      "max_abs_diff": 0.0,
+      "by_metric": {
+        "ndcg10": 0.0,
+        "mrr10": 0.0,
+        "recall10": 0.0,
+        "recall100": 0.0,
+        "recall100_imagined": 0.0,
+        "recall100_same_author": 0.0
+      }
+    },
+    "S2/T1OA": {
+      "file": "per_query_test_T1OA_S2.csv",
+      "n_queries": 1798,
+      "max_abs_diff": 0.0,
+      "by_metric": {
+        "ndcg10": 0.0,
+        "mrr10": 0.0,
+        "recall10": 0.0,
+        "recall100": 0.0
+      }
+    },
+    "S2/T2": {
+      "file": "per_query_test_T2_S2.csv",
+      "n_queries": 911,
+      "max_abs_diff": 0.0,
+      "by_metric": {
+        "ndcg10": 0.0,
+        "mrr10": 0.0,
+        "recall10": 0.0,
+        "recall100": 0.0
+      }
+    },
+    "S3/T1": {
+      "file": "per_query_test_T1_S3_rerun.csv",
+      "n_queries": 1946,
+      "max_abs_diff": 0.0,
+      "by_metric": {
+        "ndcg10": 0.0,
+        "mrr10": 0.0,
+        "recall10": 0.0,
+        "recall100": 0.0,
+        "recall100_imagined": 0.0,
+        "recall100_same_author": 0.0
+      }
+    },
+    "S3/T1OA": {
+      "file": "per_query_test_T1OA_S3.csv",
+      "n_queries": 1798,
+      "max_abs_diff": 0.0,
+      "by_metric": {
+        "ndcg10": 0.0,
+        "mrr10": 0.0,
+        "recall10": 0.0,
+        "recall100": 0.0
+      }
+    },
+    "S4/T1": {
+      "file": "per_query_test_T1_S4_rerun.csv",
+      "n_queries": 1946,
+      "max_abs_diff": 0.0,
+      "by_metric": {
+        "ndcg10": 0.0,
+        "mrr10": 0.0,
+        "recall10": 0.0,
+        "recall100": 0.0,
+        "recall100_imagined": 0.0,
+        "recall100_same_author": 0.0
+      }
+    },
+    "S4/T1OA": {
+      "file": "per_query_test_T1OA_S4.csv",
+      "n_queries": 1798,
+      "max_abs_diff": 0.0,
+      "by_metric": {
+        "ndcg10": 0.0,
+        "mrr10": 0.0,
+        "recall10": 0.0,
+        "recall100": 0.0
+      }
+    },
+    "S4/T2": {
+      "file": "per_query_test_T2_S4_rerun.csv",
+      "n_queries": 911,
+      "max_abs_diff": 0.0,
+      "by_metric": {
+        "ndcg10": 0.0,
+        "mrr10": 0.0,
+        "recall10": 0.0,
+        "recall100": 0.0
+      }
+    },
+    "S5/T1": {
+      "file": "per_query_test_T1_S5_rerun.csv",
+      "n_queries": 1946,
+      "max_abs_diff": 0.0,
+      "by_metric": {
+        "ndcg10": 0.0,
+        "mrr10": 0.0,
+        "recall10": 0.0
+      }
+    },
+    "S5/T1OA": {
+      "file": "per_query_test_T1OA_S5.csv",
+      "n_queries": 1798,
+      "max_abs_diff": 0.0,
+      "by_metric": {
+        "ndcg10": 0.0,
+        "mrr10": 0.0,
+        "recall10": 0.0
+      }
+    },
+    "S6/T1": {
+      "file": "per_query_test_T1_S6_rerun.csv",
+      "n_queries": 1946,
+      "max_abs_diff": 0.0,
+      "by_metric": {
+        "ndcg10": 0.0,
+        "mrr10": 0.0,
+        "recall10": 0.0,
+        "recall100": 0.0,
+        "recall100_imagined": 0.0,
+        "recall100_same_author": 0.0
+      }
+    },
+    "S6/T1OA": {
+      "file": "per_query_test_T1OA_S6.csv",
+      "n_queries": 1798,
+      "max_abs_diff": 0.0,
+      "by_metric": {
+        "ndcg10": 0.0,
+        "mrr10": 0.0,
+        "recall10": 0.0,
+        "recall100": 0.0
+      }
+    },
+    "S6/T2": {
+      "file": "per_query_test_T2_S6_rerun.csv",
+      "n_queries": 911,
+      "max_abs_diff": 0.0,
+      "by_metric": {
+        "ndcg10": 0.0,
+        "mrr10": 0.0,
+        "recall10": 0.0,
+        "recall100": 0.0
+      }
+    },
+    "S7/T1": {
+      "file": "per_query_test_T1_S7.csv",
+      "n_queries": 1946,
+      "max_abs_diff": 0.0,
+      "by_metric": {
+        "ndcg10": 0.0,
+        "mrr10": 0.0,
+        "recall10": 0.0,
+        "recall100": 0.0,
+        "recall100_imagined": 0.0,
+        "recall100_same_author": 0.0
+      }
+    },
+    "S7/T1OA": {
+      "file": "per_query_test_T1OA_S7.csv",
+      "n_queries": 1798,
+      "max_abs_diff": 0.0,
+      "by_metric": {
+        "ndcg10": 0.0,
+        "mrr10": 0.0,
+        "recall10": 0.0,
+        "recall100": 0.0
+      }
+    },
+    "S7/T2": {
+      "file": "per_query_test_T2_S7.csv",
+      "n_queries": 911,
+      "max_abs_diff": 0.0,
+      "by_metric": {
+        "ndcg10": 0.0,
+        "mrr10": 0.0,
+        "recall10": 0.0,
+        "recall100": 0.0
+      }
+    },
+    "S8/T1": {
+      "file": "per_query_test_T1_S8.csv",
+      "n_queries": 1946,
+      "max_abs_diff": 0.0,
+      "by_metric": {
+        "ndcg10": 0.0,
+        "mrr10": 0.0,
+        "recall10": 0.0,
+        "recall100": 0.0,
+        "recall100_imagined": 0.0,
+        "recall100_same_author": 0.0
+      }
+    },
+    "S8/T1OA": {
+      "file": "per_query_test_T1OA_S8.csv",
+      "n_queries": 1798,
+      "max_abs_diff": 0.0,
+      "by_metric": {
+        "ndcg10": 0.0,
+        "mrr10": 0.0,
+        "recall10": 0.0,
+        "recall100": 0.0
+      }
+    },
+    "S8/T2": {
+      "file": "per_query_test_T2_S8.csv",
+      "n_queries": 911,
+      "max_abs_diff": 0.0,
+      "by_metric": {
+        "ndcg10": 0.0,
+        "mrr10": 0.0,
+        "recall10": 0.0,
+        "recall100": 0.0
+      }
+    },
+    "S9/T1": {
+      "file": "per_query_test_T1_S9.csv",
+      "n_queries": 1946,
+      "max_abs_diff": 0.0,
+      "by_metric": {
+        "ndcg10": 0.0,
+        "mrr10": 0.0,
+        "recall10": 0.0,
+        "recall100": 0.0,
+        "recall100_imagined": 0.0,
+        "recall100_same_author": 0.0
+      }
+    },
+    "S9/T1OA": {
+      "file": "per_query_test_T1OA_S9.csv",
+      "n_queries": 1798,
+      "max_abs_diff": 0.0,
+      "by_metric": {
+        "ndcg10": 0.0,
+        "mrr10": 0.0,
+        "recall10": 0.0,
+        "recall100": 0.0
+      }
+    },
+    "S9/T2": {
+      "file": "per_query_test_T2_S9.csv",
+      "n_queries": 911,
+      "max_abs_diff": 0.0,
+      "by_metric": {
+        "ndcg10": 0.0,
+        "mrr10": 0.0,
+        "recall10": 0.0,
+        "recall100": 0.0
+      }
+    }
+  },
+  "n_checked": 31,
+  "largest_difference": 0.0,
+  "errors": [],
+  "n_checked_independent": 20,
+  "largest_difference_independent": 0.0
+}

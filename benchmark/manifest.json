@@ -11,5 +11,9 @@
     "test": 911
   },
   "T1_relevant_pairs": 6845,
-  "split_seed": 20261029
+  "split_seed": 20261029,
+  "T1OA": {
+    "dev": 772,
+    "test": 1798
+  }
 }

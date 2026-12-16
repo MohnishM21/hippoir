@@ -1,0 +1,89 @@
+2026-12-16 00:41:04  [smoke test on 60 stories, scratch cache outside the project; not a result] cached splade_docs.npz in 24 s
+2026-12-16 00:42:02  [smoke test on 60 stories, scratch cache outside the project; not a result] cached qwen3_docs.npy in 55 s
+2026-12-16 00:45:46  pipeline start
+2026-12-16 00:45:59  dev T1 S7: 2 s for 40 queries (0.06 s/query)
+2026-12-16 01:22:51  cached splade_docs.npz in 2191 s
+2026-12-16 01:22:53  dev T1 S8: 2214 s for 40 queries (55.34 s/query)
+2026-12-16 04:01:58  cached qwen3_docs.npy in 9542 s
+2026-12-16 04:02:10  dev T1 S9: 9556 s for 40 queries (238.91 s/query)
+2026-12-16 04:08:39  dev T1 S10: 390 s for 40 queries (9.74 s/query)
+2026-12-16 04:08:40  dev T1: wrote S10, S11, S7, S8, S9
+2026-12-16 04:08:42  dev T2 S7: 2 s for 40 queries (0.05 s/query)
+2026-12-16 04:09:00  dev T2 S8: 18 s for 40 queries (0.46 s/query)
+2026-12-16 04:10:06  dev T2 S9: 66 s for 40 queries (1.64 s/query)
+2026-12-16 04:20:46  dev T2 S10: 640 s for 40 queries (16.00 s/query)
+2026-12-16 04:20:46  dev T2: wrote S10, S11, S7, S8, S9
+2026-12-16 04:20:46  S10 contingency: projected 9.3 h on T1+T2 test (limit 12 h) -> S10 on T1 and T2
+2026-12-16 04:24:29  test T1 S1: 213 s for 1946 queries (0.11 s/query)
+2026-12-16 04:25:40  test T1 S2: 71 s for 1946 queries (0.04 s/query)
+2026-12-16 04:28:44  pipeline resumed at the test stage; S10 decision from the log: S10 on T1 and T2
+2026-12-16 04:32:21  test T1 S1: 207 s for 1946 queries (0.11 s/query)
+2026-12-16 04:33:27  test T1 S2: 66 s for 1946 queries (0.03 s/query)
+2026-12-16 04:39:26  test T1 S3: 359 s for 1946 queries (0.18 s/query)
+2026-12-16 05:08:01  cached bge_docs.npy in 1715 s
+2026-12-16 05:09:22  test T1 S4: 1796 s for 1946 queries (0.92 s/query)
+2026-12-16 05:09:24  test T1 S7: 2 s for 1946 queries (0.00 s/query)
+2026-12-16 05:11:14  test T1 S8: 110 s for 1946 queries (0.06 s/query)
+2026-12-16 05:20:52  test T1 S9: 578 s for 1946 queries (0.30 s/query)
+2026-12-16 07:12:40  test T1 S5: 6708 s for 1946 queries (3.45 s/query)
+2026-12-16 12:29:04  test T1 S10: 18982 s for 1946 queries (9.75 s/query)
+2026-12-16 12:29:38  test T1: wrote S1, S10, S11, S2, S3, S4, S5, S6, S7, S8, S9
+2026-12-16 12:29:38  reproduction check T1 S1: max |difference| from v1.0 = 0.00e+00
+2026-12-16 12:29:38  reproduction check T1 S2: max |difference| from v1.0 = 0.00e+00
+2026-12-16 12:29:38  reproduction check T1 S3: max |difference| from v1.0 = 0.00e+00
+2026-12-16 12:29:38  reproduction check T1 S4: max |difference| from v1.0 = 0.00e+00
+2026-12-16 12:29:38  reproduction check T1 S5: max |difference| from v1.0 = 0.00e+00
+2026-12-16 12:29:38  reproduction check T1 S6: max |difference| from v1.0 = 0.00e+00
+2026-12-16 12:36:21  pipeline resumed at the test stage; S10 decision from the log: S10 on T1 and T2
+2026-12-16 12:41:52  pipeline resumed at the test stage; S10 decision from the log: S10 on T1 and T2
+2026-12-16 12:42:02  test T1: already complete for S1, S10, S11, S2, S3, S4, S5, S6, S7, S8, S9; skipped
+2026-12-16 12:42:02  reproduction check T1 S1: max |difference| from v1.0 = 0.00e+00
+2026-12-16 12:42:02  reproduction check T1 S2: max |difference| from v1.0 = 0.00e+00
+2026-12-16 12:42:02  reproduction check T1 S3: max |difference| from v1.0 = 0.00e+00
+2026-12-16 12:42:02  reproduction check T1 S4: max |difference| from v1.0 = 0.00e+00
+2026-12-16 12:42:02  reproduction check T1 S5: max |difference| from v1.0 = 0.00e+00
+2026-12-16 12:42:02  reproduction check T1 S6: max |difference| from v1.0 = 0.00e+00
+2026-12-16 12:54:48  test T2 S1: 756 s for 911 queries (0.83 s/query)
+2026-12-16 12:59:00  test T2 S4: 252 s for 911 queries (0.28 s/query)
+2026-12-16 12:59:05  test T2 S7: 5 s for 911 queries (0.01 s/query)
+2026-12-16 13:04:06  test T2 S8: 301 s for 911 queries (0.33 s/query)
+2026-12-16 13:27:32  test T2 S9: 1406 s for 911 queries (1.54 s/query)
+2026-12-16 17:30:20  test T2 S10: 14568 s for 911 queries (15.99 s/query)
+2026-12-16 17:30:30  test T2: wrote S1, S10, S11, S4, S6, S7, S8, S9
+2026-12-16 17:30:30  reproduction check T1 S1: max |difference| from v1.0 = 0.00e+00
+2026-12-16 17:30:30  reproduction check T1 S2: max |difference| from v1.0 = 0.00e+00
+2026-12-16 17:30:30  reproduction check T1 S3: max |difference| from v1.0 = 0.00e+00
+2026-12-16 17:30:30  reproduction check T1 S4: max |difference| from v1.0 = 0.00e+00
+2026-12-16 17:30:30  reproduction check T1 S5: max |difference| from v1.0 = 0.00e+00
+2026-12-16 17:30:30  reproduction check T1 S6: max |difference| from v1.0 = 0.00e+00
+2026-12-16 17:30:30  reproduction check T2 S1: max |difference| from v1.0 = 0.00e+00
+2026-12-16 17:30:30  reproduction check T2 S4: max |difference| from v1.0 = 0.00e+00
+2026-12-16 17:30:30  reproduction check T2 S6: max |difference| from v1.0 = 0.00e+00
+2026-12-16 17:30:30  R7: NOT supported  {"diff": {"estimate": 0.025566205773975264, "ci95": [0.01936697984520706, 0.03187831385492385], "n": 1946}, "supported": false}
+2026-12-16 17:30:30  R8: supported  {"diff": {"estimate": 0.05413574717213431, "ci95": [0.04493763812884552, 0.06276310148813964], "n": 1946}, "supported": true}
+2026-12-16 17:30:30  R9: NOT supported  {"diff": {"estimate": -0.002886046471247489, "ci95": [-0.012512604038877486, 0.007263408536954036], "n": 1946}, "supported": false}
+2026-12-16 17:30:30  R10: NOT supported  {"diff": {"estimate": -0.0038894981191577795, "ci95": [-0.016324886157869506, 0.007954659877339638], "n": 1946}, "supported": false}
+2026-12-16 17:30:30  R11: NOT supported  {"diff": {"estimate": -0.0471664662937989, "ci95": [-0.07215457459968987, -0.02273412045022913], "n": 911}, "supported": false}
+2026-12-16 17:30:30  R14: supported  {"diff": {"estimate": 0.05551423649666018, "ci95": [0.0375608575313856, 0.07485956620839981], "n": 1798}, "supported": true}
+2026-12-16 17:30:30  R12: supported  {"diff": {"estimate": 0.0863524167412969, "ci95": [0.07912370708179522, 0.09363202029601685], "n": 1946}, "supported": true}
+2026-12-16 17:30:30  R13: supported  {"S11": 0.8523662306757155, "best_input": 0.8033543192575717, "supported": true}
+2026-12-16 17:30:30  pipeline done
+2026-12-16 17:34:19  T1-OA test S1 re-scored from the run file: 0 of 1798 queries changed; largest change in a mean 0.00000
+2026-12-16 17:34:20  T1-OA test S2 re-scored from the run file: 2 of 1798 queries changed; largest change in a mean 0.00030
+2026-12-16 17:34:21  T1-OA test S3 re-scored from the run file: 0 of 1798 queries changed; largest change in a mean 0.00000
+2026-12-16 17:34:22  T1-OA test S4 re-scored from the run file: 0 of 1798 queries changed; largest change in a mean 0.00000
+2026-12-16 17:34:22  T1-OA test S5 re-scored from the run file: 0 of 1798 queries changed; largest change in a mean 0.00000
+2026-12-16 17:34:23  T1-OA test S6 re-scored from the run file: 7 of 1798 queries changed; largest change in a mean 0.00046
+2026-12-16 17:34:24  T1-OA test S7 re-scored from the run file: 0 of 1798 queries changed; largest change in a mean 0.00000
+2026-12-16 17:34:24  T1-OA test S8 re-scored from the run file: 0 of 1798 queries changed; largest change in a mean 0.00000
+2026-12-16 17:34:25  T1-OA test S9 re-scored from the run file: 0 of 1798 queries changed; largest change in a mean 0.00000
+2026-12-16 17:34:26  T1-OA test S10 re-scored from the run file: 1 of 1798 queries changed; largest change in a mean 0.00028
+2026-12-16 17:34:27  T1-OA test S11 re-scored from the run file: 4 of 1798 queries changed; largest change in a mean 0.00030
+2026-12-16 17:34:28  R7: NOT supported  {"diff": {"estimate": 0.025566205773975264, "ci95": [0.01936697984520706, 0.03187831385492385], "n": 1946}, "supported": false}
+2026-12-16 17:34:28  R8: supported  {"diff": {"estimate": 0.05413574717213431, "ci95": [0.04493763812884552, 0.06276310148813964], "n": 1946}, "supported": true}
+2026-12-16 17:34:28  R9: NOT supported  {"diff": {"estimate": -0.002886046471247489, "ci95": [-0.012512604038877486, 0.007263408536954036], "n": 1946}, "supported": false}
+2026-12-16 17:34:28  R10: NOT supported  {"diff": {"estimate": -0.0038894981191577795, "ci95": [-0.016324886157869506, 0.007954659877339638], "n": 1946}, "supported": false}
+2026-12-16 17:34:28  R11: NOT supported  {"diff": {"estimate": -0.0471664662937989, "ci95": [-0.07215457459968987, -0.02273412045022913], "n": 911}, "supported": false}
+2026-12-16 17:34:28  R14: supported  {"diff": {"estimate": 0.05551423649666018, "ci95": [0.0375608575313856, 0.07485956620839981], "n": 1798}, "supported": true}
+2026-12-16 17:34:28  R12: supported  {"diff": {"estimate": 0.0863524167412969, "ci95": [0.07912370708179522, 0.09363202029601685], "n": 1946}, "supported": true}
+2026-12-16 17:34:28  R13: supported  {"S11": 0.8523662306757155, "best_input": 0.8033543192575717, "supported": true}

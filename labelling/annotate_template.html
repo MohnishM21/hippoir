@@ -1,0 +1,174 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>HippoIR labelling</title>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<style>
+  :root { --ink:#1d2330; --muted:#5d6577; --line:#d9dde5; --bg:#f6f7f9; --card:#fff; --acc:#2f5fd0; --ok:#1f8a4c; }
+  * { box-sizing:border-box; }
+  body { margin:0; font:16px/1.55 system-ui, -apple-system, "Segoe UI", Roboto, sans-serif; color:var(--ink); background:var(--bg); }
+  header { position:sticky; top:0; z-index:2; background:var(--card); border-bottom:1px solid var(--line); padding:10px 20px; display:flex; gap:16px; align-items:center; flex-wrap:wrap; }
+  header b { font-size:15px; }
+  .bar { flex:1; min-width:160px; height:8px; background:var(--line); border-radius:4px; overflow:hidden; }
+  .bar > div { height:100%; background:var(--ok); width:0; }
+  .small { font-size:13px; color:var(--muted); }
+  main { max-width:860px; margin:0 auto; padding:18px 20px 120px; }
+  .query { background:#eef3ff; border:1px solid #c9d6f5; border-radius:8px; padding:12px 16px; margin-bottom:14px; }
+  .query .lab { font-size:12px; text-transform:uppercase; letter-spacing:.05em; color:var(--muted); }
+  .query .txt { font-size:18px; font-weight:600; }
+  .story { background:var(--card); border:1px solid var(--line); border-radius:8px; padding:16px 18px; white-space:pre-wrap; min-height:200px; }
+  .controls { position:fixed; left:0; right:0; bottom:0; background:var(--card); border-top:1px solid var(--line); padding:10px 20px; }
+  .controls .row { max-width:860px; margin:0 auto; display:flex; gap:8px; align-items:center; flex-wrap:wrap; }
+  button { font:inherit; border:1px solid var(--line); background:var(--card); border-radius:6px; padding:6px 12px; cursor:pointer; }
+  button.g { min-width:150px; text-align:left; }
+  button.g.on { background:var(--acc); color:#fff; border-color:var(--acc); }
+  button:focus-visible, input:focus-visible { outline:2px solid var(--acc); outline-offset:2px; }
+  label.ev { display:flex; gap:6px; align-items:center; padding:6px 8px; border:1px solid var(--line); border-radius:6px; }
+  input[type=text] { font:inherit; flex:1; min-width:180px; padding:6px 8px; border:1px solid var(--line); border-radius:6px; }
+  dialog { max-width:760px; width:92%; border:1px solid var(--line); border-radius:10px; padding:0; }
+  dialog .in { padding:16px 22px; max-height:75vh; overflow:auto; white-space:pre-wrap; font-size:14px; }
+  dialog .top { display:flex; justify-content:space-between; align-items:center; padding:10px 22px; border-bottom:1px solid var(--line); }
+  .done { color:var(--ok); font-weight:600; }
+</style>
+</head>
+<body>
+<header>
+  <b>HippoIR labelling</b>
+  <span class="small" id="who"></span>
+  <div class="bar" aria-hidden="true"><div id="prog"></div></div>
+  <span class="small" id="count"></span>
+  <button id="guide">Guidelines</button>
+  <button id="export">Export CSV</button>
+  <label class="small" style="display:flex;gap:4px;align-items:center"><input type="checkbox" id="auto" checked> auto-advance</label>
+  <button id="import" title="Restore labels from a CSV exported earlier">Import CSV</button>
+  <input type="file" id="file" accept=".csv" hidden>
+</header>
+<main>
+  <div class="small" id="where"></div>
+  <div class="query"><div class="lab" id="qlab">Query</div><div class="txt" id="qtxt"></div></div>
+  <div class="story" id="story" tabindex="0"></div>
+</main>
+<div class="controls">
+  <div class="row">
+    <button class="g" data-g="3"><b>3</b> Highly relevant</button>
+    <button class="g" data-g="2"><b>2</b> Relevant</button>
+    <button class="g" data-g="1"><b>1</b> Marginal</button>
+    <button class="g" data-g="0"><b>0</b> Not relevant</button>
+  </div>
+  <div class="row" style="margin-top:8px">
+    <label class="ev" id="evwrap"><input type="checkbox" id="ev"> Same specific event (E)</label>
+    <input type="text" id="comment" placeholder="Optional comment">
+    <button id="prev">&larr; Back</button>
+    <button id="next">Next &rarr;</button>
+    <button id="skip">Next unlabelled</button>
+    <span class="small" id="status"></span>
+  </div>
+</div>
+<dialog id="gd"><div class="top"><b>Guidelines</b><button id="gclose">Close</button></div><div class="in" id="gtext"></div></dialog>
+<script>
+const POOL = /*__POOL__*/null;
+const GUIDE = /*__GUIDE__*/"";
+if (!POOL) { document.body.textContent = "This is the template. Personal labelling files are built by src/build_pools.py."; throw new Error("no pool"); }
+const items = [];
+POOL.parts.forEach(p => p.queries.forEach(q => q.items.forEach(it =>
+  items.push({part: p.part, qid: q.qid, query: q.query, event: !!p.same_event, docid: it.docid, text: it.text}))));
+const KEY = `hippoir_${POOL.annotator}_${POOL.pool_id}`;
+// Progress is kept in the browser's local storage. Where storage is blocked (some private windows, some previews),
+// labelling still works, but only in memory: the annotator is warned to export a CSV before closing the page.
+let store = null;
+try { store = window.localStorage; store.getItem(KEY); } catch (e) { store = null; }
+let st = JSON.parse((store && store.getItem(KEY)) || '{"labels":{},"pos":0}');
+let shownAt = Date.now();
+const $ = id => document.getElementById(id);
+const k = it => `${it.part}|${it.qid}|${it.docid}`;
+const save = () => { if (store) store.setItem(KEY, JSON.stringify(st)); };
+if (!store) {
+  const w = document.createElement('div');
+  w.setAttribute('role', 'alert');
+  w.style.cssText = 'background:#fff3cd;color:#664d03;border:1px solid #e0c36c;padding:8px 12px;margin:8px auto;max-width:900px;border-radius:6px;font-size:14px';
+  w.textContent = 'This browser is not letting the page save your progress. You can still label, but export a CSV before ' +
+    'closing the page, or open the file in Chrome, Edge or Firefox in a normal (not private) window.';
+  document.body.insertBefore(w, document.body.firstChild.nextSibling);
+}
+const nDone = () => items.filter(it => st.labels[k(it)] && st.labels[k(it)].grade !== undefined).length;
+
+function render() {
+  const it = items[st.pos], lab = st.labels[k(it)] || {};
+  const qs = POOL.parts.find(p => p.part === it.part).queries;
+  const qi = qs.findIndex(q => q.qid === it.qid);
+  $('who').textContent = `Annotator ${POOL.annotator}`;
+  $('where').textContent = `Part ${it.part}${it.part === 'P' ? ' (pilot)' : ''} · query ${qi + 1} of ${qs.length} · story ${st.pos + 1} of ${items.length}`;
+  $('qlab').textContent = it.event ? 'Query (summary of one experience)' : 'Query (a kind of experience)';
+  $('qtxt').textContent = it.query;
+  $('story').textContent = it.text;
+  $('story').scrollTop = 0; window.scrollTo(0, 0);
+  document.querySelectorAll('button.g').forEach(b => b.classList.toggle('on', String(lab.grade) === b.dataset.g));
+  $('evwrap').style.display = it.event ? 'flex' : 'none';
+  $('ev').checked = !!lab.same;
+  $('comment').value = lab.comment || '';
+  const d = nDone();
+  $('count').innerHTML = d === items.length ? `<span class="done">All ${d} labelled — export your CSV</span>` : `${d} / ${items.length} labelled`;
+  $('prog').style.width = (100 * d / items.length) + '%';
+  $('status').textContent = lab.grade !== undefined ? `saved: grade ${lab.grade}` : '';
+  shownAt = Date.now();
+}
+function record(fields) {
+  const it = items[st.pos], key = k(it), lab = st.labels[key] || {secs: 0};
+  lab.secs = (lab.secs || 0) + (Date.now() - shownAt) / 1000; shownAt = Date.now();
+  Object.assign(lab, fields, {at: new Date().toISOString()});
+  st.labels[key] = lab; save();
+}
+function go(i) { st.pos = Math.max(0, Math.min(items.length - 1, i)); save(); render(); }
+function grade(g) {
+  record({grade: g, same: $('ev').checked, comment: $('comment').value});
+  render();
+  if ($('auto').checked && st.pos < items.length - 1) setTimeout(() => go(st.pos + 1), 200);
+}
+document.querySelectorAll('button.g').forEach(b => b.onclick = () => grade(+b.dataset.g));
+$('ev').onchange = () => { if (st.labels[k(items[st.pos])]) record({same: $('ev').checked}); };
+$('comment').onchange = () => { if (st.labels[k(items[st.pos])]) record({comment: $('comment').value}); };
+$('prev').onclick = () => go(st.pos - 1);
+$('next').onclick = () => go(st.pos + 1);
+$('skip').onclick = () => { const i = items.findIndex(it => !st.labels[k(it)] || st.labels[k(it)].grade === undefined); go(i < 0 ? st.pos : i); };
+document.addEventListener('keydown', e => {
+  if (e.target.id === 'comment' || $('gd').open) return;
+  if ('0123'.includes(e.key) && e.key.length === 1) { e.preventDefault(); grade(+e.key); }
+  else if (e.key === 'e' || e.key === 'E') { if (items[st.pos].event) { $('ev').checked = !$('ev').checked; $('ev').onchange(); } }
+  else if (e.key === 'ArrowRight' || e.key === 'Enter') { e.preventDefault(); go(st.pos + 1); }
+  else if (e.key === 'ArrowLeft') { e.preventDefault(); go(st.pos - 1); }
+});
+const q = s => `"${String(s ?? '').replace(/"/g, '""')}"`;
+$('export').onclick = () => {
+  const rows = [['annotator','part','qid','docid','grade','same_event','comment','labelled_at','seconds'].join(',')];
+  items.forEach(it => { const l = st.labels[k(it)]; if (l && l.grade !== undefined)
+    rows.push([POOL.annotator, it.part, it.qid, it.docid, l.grade, it.event ? (l.same ? 1 : 0) : '', q(l.comment), l.at, (l.secs || 0).toFixed(1)].join(',')); });
+  const a = document.createElement('a');
+  a.href = URL.createObjectURL(new Blob([rows.join('\n') + '\n'], {type: 'text/csv'}));
+  a.download = `hippoir_labels_${POOL.annotator}_${POOL.pool_id}_${new Date().toISOString().slice(0,16).replace(/[:T]/g,'-')}.csv`;
+  a.click();
+};
+function parseCSV(t) {
+  const out = []; let row = [], f = '', inq = false;
+  for (let i = 0; i < t.length; i++) { const c = t[i];
+    if (inq) { if (c === '"') { if (t[i+1] === '"') { f += '"'; i++; } else inq = false; } else f += c; }
+    else if (c === '"') inq = true; else if (c === ',') { row.push(f); f = ''; }
+    else if (c === '\n') { row.push(f); out.push(row); row = []; f = ''; } else if (c !== '\r') f += c; }
+  if (f || row.length) { row.push(f); out.push(row); }
+  return out;
+}
+$('import').onclick = () => $('file').click();
+$('file').onchange = async e => {
+  const rows = parseCSV(await e.target.files[0].text()); const h = rows.shift(); let n = 0;
+  rows.forEach(r => { if (r.length < h.length) return; const o = Object.fromEntries(h.map((x, i) => [x, r[i]]));
+    if (o.annotator !== POOL.annotator) return;
+    st.labels[`${o.part}|${o.qid}|${o.docid}`] = {grade: +o.grade, same: o.same_event === '1', comment: o.comment, at: o.labelled_at, secs: +o.seconds}; n++; });
+  save(); render(); alert(`Restored ${n} labels.`);
+};
+$('gtext').textContent = GUIDE;
+$('guide').onclick = () => $('gd').showModal();
+$('gclose').onclick = () => $('gd').close();
+render();
+</script>
+</body>
+</html>

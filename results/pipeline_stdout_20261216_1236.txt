@@ -1,0 +1,1 @@
+2026-12-16 12:36:21  pipeline resumed at the test stage; S10 decision from the log: S10 on T1 and T2

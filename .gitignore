@@ -4,3 +4,9 @@ benchmark/local/
 runs/
 __pycache__/
 *.pyc
+.hf_cache/
+labelling/local/
+# annotators' full exports hold free-text comments and timings; only IDs and grades are released (benchmark/labels_raw_*.tsv)
+labelling/labels/A1.csv
+labelling/labels/A2.csv
+results/pipeline.pid

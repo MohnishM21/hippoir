@@ -1,0 +1,30 @@
+2026-12-16 04:28:44  pipeline resumed at the test stage; S10 decision from the log: S10 on T1 and T2
+2026-12-16 04:32:21  test T1 S1: 207 s for 1946 queries (0.11 s/query)
+2026-12-16 04:33:27  test T1 S2: 66 s for 1946 queries (0.03 s/query)
+Could not reach the Hub (Cannot reach https://huggingface.co/api/models/sentence-transformers/all-MiniLM-L6-v2: offline mode is enabled. To disable it, please unset the `HF_HUB_OFFLINE` environment variable.). Using cached commit hash for 'sentence-transformers/all-MiniLM-L6-v2'.
+Loading weights:   0%|          | 0/103 [00:00<?, ?it/s]Loading weights: 100%|##########| 103/103 [00:00<00:00, 3897.38it/s]
+2026-12-16 04:39:26  test T1 S3: 359 s for 1946 queries (0.18 s/query)
+Could not reach the Hub (Cannot reach https://huggingface.co/api/models/BAAI/bge-base-en-v1.5: offline mode is enabled. To disable it, please unset the `HF_HUB_OFFLINE` environment variable.). Using cached commit hash for 'BAAI/bge-base-en-v1.5'.
+Loading weights:   0%|          | 0/199 [00:00<?, ?it/s]Loading weights:  10%|#         | 20/199 [00:00<00:01, 169.72it/s]Loading weights:  33%|###2      | 65/199 [00:00<00:00, 320.02it/s]Loading weights: 100%|##########| 199/199 [00:00<00:00, 828.87it/s]
+2026-12-16 05:08:01  cached bge_docs.npy in 1715 s
+2026-12-16 05:09:22  test T1 S4: 1796 s for 1946 queries (0.92 s/query)
+2026-12-16 05:09:24  test T1 S7: 2 s for 1946 queries (0.00 s/query)
+Could not reach the Hub (Cannot reach https://huggingface.co/api/models/naver/splade-cocondenser-ensembledistil: offline mode is enabled. To disable it, please unset the `HF_HUB_OFFLINE` environment variable.). Using cached commit hash for 'naver/splade-cocondenser-ensembledistil'.
+Loading weights:   0%|          | 0/204 [00:00<?, ?it/s]Loading weights: 100%|##########| 204/204 [00:00<00:00, 20101.92it/s]
+2026-12-16 05:11:14  test T1 S8: 110 s for 1946 queries (0.06 s/query)
+Could not reach the Hub (Cannot reach https://huggingface.co/api/models/Qwen/Qwen3-Embedding-0.6B: offline mode is enabled. To disable it, please unset the `HF_HUB_OFFLINE` environment variable.). Using cached commit hash for 'Qwen/Qwen3-Embedding-0.6B'.
+Loading weights:   0%|          | 0/310 [00:00<?, ?it/s]Loading weights:  10%|#         | 31/310 [00:00<00:00, 295.42it/s]Loading weights:  21%|##1       | 66/310 [00:00<00:00, 321.50it/s]Loading weights:  32%|###1      | 99/310 [00:00<00:00, 241.92it/s]Loading weights:  40%|####      | 125/310 [00:00<00:01, 173.94it/s]Loading weights:  47%|####7     | 146/310 [00:00<00:01, 130.67it/s]Loading weights:  52%|#####2    | 162/310 [00:01<00:01, 129.01it/s]Loading weights:  57%|#####7    | 177/310 [00:01<00:01, 122.90it/s]Loading weights:  62%|######1   | 191/310 [00:01<00:01, 114.20it/s]Loading weights:  66%|######6   | 206/310 [00:01<00:00, 112.07it/s]Loading weights:  70%|#######   | 218/310 [00:01<00:01, 90.85it/s] Loading weights:  74%|#######3  | 228/310 [00:01<00:01, 76.12it/s]Loading weights:  76%|#######6  | 237/310 [00:02<00:01, 43.73it/s]Loading weights:  83%|########2 | 256/310 [00:02<00:00, 59.48it/s]Loading weights:  85%|########5 | 265/310 [00:02<00:00, 62.25it/s]Loading weights:  90%|######### | 279/310 [00:02<00:00, 62.59it/s]Loading weights:  93%|#########3| 289/310 [00:02<00:00, 67.89it/s]Loading weights:  96%|#########6| 298/310 [00:03<00:00, 62.45it/s]Loading weights: 100%|##########| 310/310 [00:03<00:00, 97.63it/s]
+2026-12-16 05:20:52  test T1 S9: 578 s for 1946 queries (0.30 s/query)
+Could not reach the Hub (Cannot reach https://huggingface.co/api/models/cross-encoder/ms-marco-MiniLM-L-6-v2: offline mode is enabled. To disable it, please unset the `HF_HUB_OFFLINE` environment variable.). Using cached commit hash for 'cross-encoder/ms-marco-MiniLM-L-6-v2'.
+Loading weights:   0%|          | 0/105 [00:00<?, ?it/s]Loading weights: 100%|##########| 105/105 [00:00<00:00, 2424.51it/s]
+2026-12-16 07:12:40  test T1 S5: 6708 s for 1946 queries (3.45 s/query)
+Could not reach the Hub (Cannot reach https://huggingface.co/api/models/Alibaba-NLP/gte-reranker-modernbert-base: offline mode is enabled. To disable it, please unset the `HF_HUB_OFFLINE` environment variable.). Using cached commit hash for 'Alibaba-NLP/gte-reranker-modernbert-base'.
+Loading weights:   0%|          | 0/138 [00:00<?, ?it/s]Loading weights:  12%|#2        | 17/138 [00:00<00:00, 123.16it/s]Loading weights:  40%|###9      | 55/138 [00:00<00:00, 240.92it/s]Loading weights: 100%|##########| 138/138 [00:00<00:00, 479.29it/s]
+2026-12-16 12:29:04  test T1 S10: 18982 s for 1946 queries (9.75 s/query)
+2026-12-16 12:29:38  test T1: wrote S1, S10, S11, S2, S3, S4, S5, S6, S7, S8, S9
+2026-12-16 12:29:38  reproduction check T1 S1: max |difference| from v1.0 = 0.00e+00
+2026-12-16 12:29:38  reproduction check T1 S2: max |difference| from v1.0 = 0.00e+00
+2026-12-16 12:29:38  reproduction check T1 S3: max |difference| from v1.0 = 0.00e+00
+2026-12-16 12:29:38  reproduction check T1 S4: max |difference| from v1.0 = 0.00e+00
+2026-12-16 12:29:38  reproduction check T1 S5: max |difference| from v1.0 = 0.00e+00
+2026-12-16 12:29:38  reproduction check T1 S6: max |difference| from v1.0 = 0.00e+00

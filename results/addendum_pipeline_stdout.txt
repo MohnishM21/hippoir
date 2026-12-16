@@ -1,0 +1,101 @@
+2026-12-16 00:45:46  pipeline start
+2026-12-16 00:45:59  dev T1 S7: 2 s for 40 queries (0.06 s/query)
+Could not reach the Hub (Cannot reach https://huggingface.co/api/models/naver/splade-cocondenser-ensembledistil: offline mode is enabled. To disable it, please unset the `HF_HUB_OFFLINE` environment variable.). Using cached commit hash for 'naver/splade-cocondenser-ensembledistil'.
+Loading weights:   0%|          | 0/204 [00:00<?, ?it/s]Loading weights: 100%|##########| 204/204 [00:00<00:00, 15453.10it/s]
+2026-12-16 01:22:51  cached splade_docs.npz in 2191 s
+2026-12-16 01:22:53  dev T1 S8: 2214 s for 40 queries (55.34 s/query)
+Could not reach the Hub (Cannot reach https://huggingface.co/api/models/Qwen/Qwen3-Embedding-0.6B: offline mode is enabled. To disable it, please unset the `HF_HUB_OFFLINE` environment variable.). Using cached commit hash for 'Qwen/Qwen3-Embedding-0.6B'.
+Loading weights:   0%|          | 0/310 [00:00<?, ?it/s]Loading weights:  12%|#1        | 37/310 [00:00<00:00, 358.64it/s]Loading weights:  25%|##4       | 77/310 [00:00<00:00, 376.66it/s]Loading weights:  38%|###8      | 119/310 [00:00<00:00, 388.77it/s]Loading weights:  51%|#####1    | 159/310 [00:00<00:00, 388.24it/s]Loading weights:  64%|######3   | 198/310 [00:00<00:00, 356.90it/s]Loading weights:  76%|#######6  | 236/310 [00:00<00:00, 363.71it/s]Loading weights:  90%|######### | 280/310 [00:00<00:00, 378.18it/s]Loading weights: 100%|##########| 310/310 [00:00<00:00, 384.13it/s]
+2026-12-16 04:01:58  cached qwen3_docs.npy in 9542 s
+2026-12-16 04:02:10  dev T1 S9: 9556 s for 40 queries (238.91 s/query)
+Could not reach the Hub (Cannot reach https://huggingface.co/api/models/Alibaba-NLP/gte-reranker-modernbert-base: offline mode is enabled. To disable it, please unset the `HF_HUB_OFFLINE` environment variable.). Using cached commit hash for 'Alibaba-NLP/gte-reranker-modernbert-base'.
+Loading weights:   0%|          | 0/138 [00:00<?, ?it/s]Loading weights:  15%|#5        | 21/138 [00:00<00:00, 207.08it/s]Loading weights:  55%|#####5    | 76/138 [00:00<00:00, 398.00it/s]Loading weights: 100%|##########| 138/138 [00:00<00:00, 483.98it/s]
+2026-12-16 04:08:39  dev T1 S10: 390 s for 40 queries (9.74 s/query)
+2026-12-16 04:08:40  dev T1: wrote S10, S11, S7, S8, S9
+2026-12-16 04:08:42  dev T2 S7: 2 s for 40 queries (0.05 s/query)
+Could not reach the Hub (Cannot reach https://huggingface.co/api/models/naver/splade-cocondenser-ensembledistil: offline mode is enabled. To disable it, please unset the `HF_HUB_OFFLINE` environment variable.). Using cached commit hash for 'naver/splade-cocondenser-ensembledistil'.
+Loading weights:   0%|          | 0/204 [00:00<?, ?it/s]Loading weights: 100%|##########| 204/204 [00:00<00:00, 20943.29it/s]
+2026-12-16 04:09:00  dev T2 S8: 18 s for 40 queries (0.46 s/query)
+Could not reach the Hub (Cannot reach https://huggingface.co/api/models/Qwen/Qwen3-Embedding-0.6B: offline mode is enabled. To disable it, please unset the `HF_HUB_OFFLINE` environment variable.). Using cached commit hash for 'Qwen/Qwen3-Embedding-0.6B'.
+Loading weights:   0%|          | 0/310 [00:00<?, ?it/s]Loading weights:  18%|#8        | 56/310 [00:00<00:00, 507.91it/s]Loading weights:  35%|###4      | 107/310 [00:00<00:00, 469.98it/s]Loading weights:  50%|#####     | 155/310 [00:00<00:00, 433.19it/s]Loading weights:  64%|######4   | 199/310 [00:00<00:00, 408.15it/s]Loading weights:  77%|#######7  | 240/310 [00:00<00:00, 386.75it/s]Loading weights:  90%|######### | 279/310 [00:00<00:00, 302.53it/s]Loading weights: 100%|##########| 310/310 [00:00<00:00, 344.13it/s]
+2026-12-16 04:10:06  dev T2 S9: 66 s for 40 queries (1.64 s/query)
+Could not reach the Hub (Cannot reach https://huggingface.co/api/models/Alibaba-NLP/gte-reranker-modernbert-base: offline mode is enabled. To disable it, please unset the `HF_HUB_OFFLINE` environment variable.). Using cached commit hash for 'Alibaba-NLP/gte-reranker-modernbert-base'.
+Loading weights:   0%|          | 0/138 [00:00<?, ?it/s]Loading weights:  41%|####1     | 57/138 [00:00<00:00, 561.67it/s]Loading weights:  83%|########2 | 114/138 [00:00<00:00, 551.62it/s]Loading weights: 100%|##########| 138/138 [00:00<00:00, 666.32it/s]
+2026-12-16 04:20:46  dev T2 S10: 640 s for 40 queries (16.00 s/query)
+2026-12-16 04:20:46  dev T2: wrote S10, S11, S7, S8, S9
+2026-12-16 04:20:46  S10 contingency: projected 9.3 h on T1+T2 test (limit 12 h) -> S10 on T1 and T2
+2026-12-16 04:24:29  test T1 S1: 213 s for 1946 queries (0.11 s/query)
+2026-12-16 04:25:40  test T1 S2: 71 s for 1946 queries (0.04 s/query)
+Traceback (most recent call last):
+  File "C:\Users\mpmoh\Downloads\Hema Research Paper\searchpaper\experiment\.venv\Lib\site-packages\transformers\utils\hub.py", line 537, in cached_files
+    hf_hub_download(
+  File "C:\Users\mpmoh\Downloads\Hema Research Paper\searchpaper\experiment\.venv\Lib\site-packages\huggingface_hub\utils\_validators.py", line 89, in _inner_fn
+    return fn(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\mpmoh\Downloads\Hema Research Paper\searchpaper\experiment\.venv\Lib\site-packages\huggingface_hub\utils\_http.py", line 276, in _inner
+    return fn(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\mpmoh\Downloads\Hema Research Paper\searchpaper\experiment\.venv\Lib\site-packages\huggingface_hub\file_download.py", line 1047, in hf_hub_download
+    return _hf_hub_download_to_cache_dir(
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\mpmoh\Downloads\Hema Research Paper\searchpaper\experiment\.venv\Lib\site-packages\huggingface_hub\file_download.py", line 1194, in _hf_hub_download_to_cache_dir
+    _raise_on_head_call_error(head_call_error, force_download, local_files_only)
+  File "C:\Users\mpmoh\Downloads\Hema Research Paper\searchpaper\experiment\.venv\Lib\site-packages\huggingface_hub\file_download.py", line 1945, in _raise_on_head_call_error
+    raise LocalEntryNotFoundError(
+huggingface_hub.errors.LocalEntryNotFoundError: Cannot find the requested files in the disk cache and outgoing traffic has been disabled. To enable hf.co look-ups and downloads online, set 'local_files_only' to False.
+
+The above exception was the direct cause of the following exception:
+
+Traceback (most recent call last):
+  File "C:\Users\mpmoh\Downloads\Hema Research Paper\searchpaper\experiment\src\run_addendum_pipeline.py", line 21, in <module>
+    run("test", ["T1"], ["S1", "S2", "S4", "S6", "S5"] + NEW, with_s5=True)
+  File "C:\Users\mpmoh\Downloads\Hema Research Paper\searchpaper\experiment\src\run_addendum.py", line 204, in run
+    qs = [q["query"] for q in tq]
+         ^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\mpmoh\Downloads\Hema Research Paper\searchpaper\experiment\src\run_addendum.py", line 177, in score_systems
+    if name in need:
+        ^^^^^^^^^^^^^
+  File "C:\Users\mpmoh\Downloads\Hema Research Paper\searchpaper\experiment\src\run_addendum.py", line 162, in timed
+    t0 = time.time()
+               ^^^^^^
+  File "C:\Users\mpmoh\Downloads\Hema Research Paper\searchpaper\experiment\src\run_addendum.py", line 93, in s4_bge
+    
+  File "C:\Users\mpmoh\Downloads\Hema Research Paper\searchpaper\experiment\.venv\Lib\site-packages\sentence_transformers\util\decorators.py", line 46, in wrapper
+    return func(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\mpmoh\Downloads\Hema Research Paper\searchpaper\experiment\.venv\Lib\site-packages\sentence_transformers\sentence_transformer\model.py", line 193, in __init__
+    super().__init__(
+  File "C:\Users\mpmoh\Downloads\Hema Research Paper\searchpaper\experiment\.venv\Lib\site-packages\sentence_transformers\base\model.py", line 256, in __init__
+    modules, self.module_kwargs = self._load_modules(
+                                  ^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\mpmoh\Downloads\Hema Research Paper\searchpaper\experiment\.venv\Lib\site-packages\sentence_transformers\base\model.py", line 1200, in _load_modules
+    return self._load_default_modules(model_name_or_path, **load_kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\mpmoh\Downloads\Hema Research Paper\searchpaper\experiment\.venv\Lib\site-packages\sentence_transformers\sentence_transformer\model.py", line 1271, in _load_default_modules
+    transformer_model = Transformer(
+                        ^^^^^^^^^^^^
+  File "C:\Users\mpmoh\Downloads\Hema Research Paper\searchpaper\experiment\.venv\Lib\site-packages\sentence_transformers\util\decorators.py", line 92, in wrapper
+    return func(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\mpmoh\Downloads\Hema Research Paper\searchpaper\experiment\.venv\Lib\site-packages\sentence_transformers\base\modules\transformer.py", line 839, in __init__
+    config, is_peft_model = self._load_config(model_name_or_path, backend, config_kwargs)
+                            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\mpmoh\Downloads\Hema Research Paper\searchpaper\experiment\.venv\Lib\site-packages\sentence_transformers\base\modules\transformer.py", line 2259, in _load_config
+    return AutoConfig.from_pretrained(model_name_or_path, **config_kwargs), False
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\mpmoh\Downloads\Hema Research Paper\searchpaper\experiment\.venv\Lib\site-packages\transformers\models\auto\configuration_auto.py", line 405, in from_pretrained
+    config_dict, unused_kwargs = PreTrainedConfig.get_config_dict(pretrained_model_name_or_path, **kwargs)
+                                 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\mpmoh\Downloads\Hema Research Paper\searchpaper\experiment\.venv\Lib\site-packages\transformers\configuration_utils.py", line 933, in get_config_dict
+    config_dict, kwargs = cls._get_config_dict(pretrained_model_name_or_path, **kwargs)
+                          ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\mpmoh\Downloads\Hema Research Paper\searchpaper\experiment\.venv\Lib\site-packages\transformers\configuration_utils.py", line 985, in _get_config_dict
+    resolved_config_file = cached_file(
+                           ^^^^^^^^^^^^
+  File "C:\Users\mpmoh\Downloads\Hema Research Paper\searchpaper\experiment\.venv\Lib\site-packages\transformers\utils\hub.py", line 370, in cached_file
+    file = cached_files(path_or_repo_id=path_or_repo_id, filenames=[filename], **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\mpmoh\Downloads\Hema Research Paper\searchpaper\experiment\.venv\Lib\site-packages\transformers\utils\hub.py", line 620, in cached_files
+    raise OSError(
+OSError: We couldn't connect to 'https://huggingface.co' to load the files, and couldn't find them in the cached files.
+Check your internet connection or see how to run the library in offline mode at 'https://huggingface.co/docs/transformers/installation#offline-mode'.

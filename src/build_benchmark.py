@@ -5,6 +5,8 @@ Released (no Hippocorpus text, only IDs):   benchmark/
   qrels_T1.trec         qid 0 docid 1               (summary -> recalled, imagined and retold stories)
   qrels_T1_typed.tsv    qid, docid, relation        (recalled / imagined / retold, for the author analysis)
   qrels_T2.trec         qid 0 docid 1               (retold story -> its recalled original)
+  qrels_T1OA.trec       qid 0 docid 1               (v1.1: T1, linked stories by other workers only)
+  exclude_T1OA.tsv      qid, docid                  (v1.1: stories by the query's author, removed before scoring)
   manifest.json         counts and the SHA-256 of the source file
 
 Rebuilt locally from your Hippocorpus download (not redistributed):   benchmark/local/
@@ -49,6 +51,17 @@ def main() -> None:
             for doc in q["relevant"]:
                 f.write(f"{q['qid']} 0 {doc2id[doc]} 1\n")
 
+    from run_addendum import t1_other_author  # v1.1, PROTOCOL_ADDENDUM_A.md section 4
+    oa = t1_other_author(d, t1)
+    with open(OUT / "qrels_T1OA.trec", "w", encoding="utf-8", newline="\n") as f, \
+         open(OUT / "exclude_T1OA.tsv", "w", encoding="utf-8", newline="\n") as g:
+        g.write("qid\tdocid\n")
+        for q in oa:
+            for doc in q["relevant"]:
+                f.write(f"{q['qid']} 0 {doc2id[doc]} 1\n")
+            for doc in q["exclude"]:
+                g.write(f"{q['qid']}\t{doc2id[doc]}\n")
+
     with open(OUT / "local" / "corpus.jsonl", "w", encoding="utf-8", newline="\n") as f:
         for _, r in d.iterrows():
             f.write(json.dumps({"docid": r["AssignmentId"], "text": str(r["story"])}) + "\n")
@@ -65,6 +78,7 @@ def main() -> None:
         "T2": {s: sum(q["split"] == s for q in t2) for s in ("dev", "test")},
         "T1_relevant_pairs": sum(len(q["relevant"]) for q in t1),
         "split_seed": 20261029,
+        "T1OA": {s: sum(q["split"] == s for q in oa) for s in ("dev", "test")},
     }
     (OUT / "manifest.json").write_text(json.dumps(manifest, indent=2), encoding="utf-8")
     print(json.dumps(manifest, indent=2))

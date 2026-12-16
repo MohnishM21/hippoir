@@ -223,4 +223,56 @@ All are used off the shelf, with the settings below, and are not tuned. Revision
 
 ## Changes
 
-(None yet. Each change is added here with a date and a reason.)
+Each change is added here with a date and a reason.
+
+1. **Model cache and dtype** (2026-12-16, before any run).
+   - **Cache lost.** Between 12 and 16 December the local Hugging Face cache was deleted.
+   - **Re-download.** The models were downloaded again into the project's git-ignored `.hf_cache/`:
+     - S8–S10 at the same revisions as on 12 December;
+     - bge-base-en-v1.5 and ms-marco-MiniLM-L-6-v2 at their v1.0 revisions.
+   - **dtype.** In the installed sentence-transformers, Qwen3-Embedding loads in bfloat16 on CPU by default. Float32 is forced, as §3 requires, and the same is done for S8 and S10.
+   - **Smoke test.** S7–S10 were run on 60 stories to test the code. The cache for that test was outside the project, its numbers are not results, and the two log lines it wrote are marked as such.
+2. **Implementation details §3 left open** (2026-12-16, before any run).
+   - **S8 encoding:** sentence-transformers `SparseEncoder` (`encode_document`, `encode_query`), batch 16.
+   - **Run depth:** run files keep the top 200 per query, so that T1-OA can be scored from them. One worker wrote 94 stories.
+   - **Re-runs of v1.0 systems:**
+     - re-run for T1-OA scoring and pooling: S1, S2, S4, S5 and S6 on T1; S1, S4 and S6 on T2;
+     - their per-query files are written as `*_rerun.csv` and compared with v1.0, never replacing the v1.0 files.
+   - **S3** is not re-run for now, because its model is not downloaded. Until it is, S3 has no T1-OA or human-label score, which departs from §4.
+   - **T1-OA size:** 1,798 test queries and 772 development queries.
+3. **Pilot depth** (2026-12-16). The pilot pools use depth 5 for both parts, because the main depths depend on the test runs. The pilot is never evaluated.
+
+4. **S3 model available again** (2026-12-16, before any S3 re-run).
+   - all-MiniLM-L6-v2 was downloaded into `.hf_cache/` at its v1.0 revision (`1110a24`).
+   - S3 is re-run on the T1 test queries after the main pipeline, so that it gets a T1-OA score and a human-label score. Once the topical queries are frozen, it is also run on T3. Its per-query file is written as `*_rerun.csv`, as for the other v1.0 systems.
+   - This removes the departure from §4 noted in change 2.
+5. **LLM judge added as Addendum B** (2026-12-16, before any LLM or human label exists).
+   - `PROTOCOL_ADDENDUM_B.md` was committed publicly (commit `73c6c1b`).
+   - As §2.4 requires, its labels are kept in separate files. They are never merged with or substituted for the human labels, and they are reported only as a comparison with them.
+6. **First pipeline run stopped; resumed at the test stage** (2026-12-16, before any test result was written).
+   - **What happened.** The development stage finished, including the S10 timing check: 9.3 h projected for T1 and T2 test, so S10 runs on both. At the first v1.0 model on the test queries (S4) the run stopped. No test run file or per-query file had been written; S1 and S2 had been scored but not saved.
+   - **Cause.** The v1.0 code loads models by name, which goes through the cache's `main` reference. The three v1.0 models (S3, S4/S6, S5) were downloaded pinned to their v1.0 commits, and a pinned download does not write that reference. Offline, the name therefore did not resolve.
+   - **Fix.** `prefetch_models_addendum.py` now sets the cache's `main` reference of each pinned model to its v1.0 commit (`a5beb1e`, `233902d`, `1110a24`). The v1.0 code is unchanged and loads exactly the v1.0 revisions.
+   - **Resume.** `run_addendum_pipeline.py --from-test` starts again at the test stage and reads the S10 decision from the run log. The development results and the cached SPLADE and Qwen3 story encodings are kept.
+   - **S3.** S3 is added to the T1 test stage of the pipeline instead of a separate run afterwards (change 4). Its outputs are the same.
+7. **T3 topics frozen** (2026-12-16 08:39 IST, before any system was run on them).
+   - Mohnish Murugan reviewed the 20 draft topics in `labelling/topics_T3_draft.tsv` and approved them without changes.
+   - They were copied unchanged to `benchmark/topics_T3.tsv` (SHA-256 `4a3a06c6be738749dc2c5678e3f5f74be3c5957caf6741ee494d8b74a438fda2`). No run file for T3 existed at that time.
+   - The main pools (`build_pools.py --stage main`) are built after the pipeline has written the T1 test runs of all pooled systems.
+   - **Main pools built** (2026-12-16 17:36–17:47 IST). The SHA-256 of `topics_T3.tsv` was checked first and matched. Part A uses the T1 test run files; Part B scored the 20 topics with all 11 systems and saved their T3 runs. The §2.2 rule chose depth 4 for both parts: Part A has 673 pairs (budget 750) and Part B 379 (budget 450), so each annotator's file holds 1,052 items. `labelling/pools_main.json` holds story identifiers only. The two annotators' files (git-ignored) contain the same items, each in its own random order.
+8. **Pause and resume** (2026-12-16 08:50 IST, during the T1 test stage; no score changes).
+   - **Why.** The pipeline kept each task's scores in memory until every system had finished, so stopping it lost the whole task in progress (up to about nine hours). The user asked to be able to pause and continue at any time.
+   - **Change.** On the test queries, each system's score matrix is now saved under `runs/cache/ckpt/` as soon as it is computed. The rerankers S5 and S10 save every 25 queries. A restart loads what is saved, and a task whose outputs are complete is skipped. A `PAUSE` file stops the run at its next save point. `pipeline.ps1` checks, pauses, stops and resumes the run.
+   - **Why the scores cannot change.** Saved matrices are reloaded exactly (`.npy`, same dtype). S5 and S10 score each query separately: the candidates, batches and model inputs of a query do not depend on any other query, so running them 25 queries at a time gives the same scores. A test with stand-in models (a pause after the first chunk, then a resume) gave matrices identical to an uninterrupted run. No model, setting or system changed.
+   - **Switch-over.** The run started at 04:28 still uses the old code. When it has written all T1 test outputs, it is stopped before any T2 output exists and restarted with `--resume`. The new code skips the completed T1 stage and runs T2 with save points.
+   - **Switch-over done** (2026-12-16 12:29–12:42 IST). The old run wrote all T1 and T1-OA test outputs at 12:29:38 (11 systems; S1–S6 reproduce v1.0 with a maximum difference of 0) and was stopped at 12:31, before any T2 output existed. The real S10 model was then checked on 7 T2 development queries in a scratch folder, 3 queries per chunk with a pause after the first chunk: the resumed matrix was identical to one uninterrupted call (maximum difference 0.0, float32). A restart at 12:36 was frozen by the automated tool environment that launched it (all threads suspended) before it computed or saved anything, so it was stopped and relaunched at 12:41; the log line "pipeline resumed" at 12:36:21 has no work after it. The 12:41 run skipped the complete T1 stage and started T2.
+   - **Test stage done** (2026-12-16 17:30 IST). The resumed run wrote the T2 test outputs of S1, S4 and S6–S11 without a pause. S10 took 14,568 s on T2 (16.0 s per query). All re-runs of v1.0 systems on T1 and T2 reproduce v1.0 with a maximum difference of 0. The run then computed R7–R14 and logged each outcome.
+9. **T1-OA scored from the run files** (2026-12-16 17:34 IST, after the test results; no prediction outcome changed).
+   - **Found.** The evaluator check (`src/check_evaluator.py`), run after the pipeline finished, matched the pipeline exactly on T1 and T2. On T1-OA, 14 of 19,778 query–system pairs differed: S2 2, S6 7, S10 1 and S11 4. The differences, up to 0.5 per query, were in nDCG@10 and MRR@10 only.
+   - **Cause.** The pipeline ranked T1-OA by sorting each score column again with the larger exclusion set. `np.argsort` is not stable, so tied scores could come out in a different order from the T1 run file. In each of the 14 cases a relevant story had the same score, to six decimals, as a story next to it: RRF scores (S6, S11), word2vec (S2) and S10's float32 reranker scores. Recall was not affected.
+   - **Change.** §4 defines T1-OA as T1 with the author's stories removed, and the run files keep 200 stories per query so that T1-OA can be scored from them (change 2). The pipeline now scores T1-OA with the released evaluator from the T1 run file (`t1oa_from_run` in `run_addendum.py`). The 11 test files were re-scored this way (`run_addendum.py --rescore-t1oa`), and the files they replace are kept in `results/t1oa_argsort/`. The largest change in a mean is 0.00046 (S6).
+   - **Predictions.** R14 compares S9 with S1, whose T1-OA files did not change. R7–R14 were computed again and are identical.
+   - **Evaluator check.** The T1-OA files are now made by the evaluator itself, so the paper counts only the T1 and T2 comparisons as the independent check.
+10. **Exploratory comparisons** (2026-12-16 17:50 IST, after the test results; not predictions).
+   - Three paired bootstrap comparisons (same method and seed as §2.6) were chosen after seeing the test means, to describe where S7 stands: S7 − S4 and S7 − S9 on T1, and S9 − S7 on T1-OA, all nDCG@10.
+   - They are generated by `make_paper_assets.py` and are labelled as exploratory in the paper. They do not change any prediction or its outcome.
